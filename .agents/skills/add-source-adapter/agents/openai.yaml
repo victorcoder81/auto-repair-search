@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add Source Adapter"
+  short_description: "Add compliant, testable ingestion adapters"
+  default_prompt: "Add a source adapter while preserving provenance, fixtures, contracts, and source policy."
