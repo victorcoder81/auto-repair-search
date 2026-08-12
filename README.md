@@ -1,4 +1,4 @@
-# Repair Intel Pipeline
+# Auto Repair Search
 
 An automotive document intelligence portfolio project: ingest permitted APIs, HTML, and PDFs; preserve raw evidence; normalize heterogeneous data; classify documents; index them in OpenSearch; and expose explainable search through FastAPI and React.
 

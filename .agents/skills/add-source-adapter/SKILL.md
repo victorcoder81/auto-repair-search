@@ -1,6 +1,6 @@
 ---
 name: add-source-adapter
-description: Add or modify ingestion adapters in Repair Intel Pipeline for APIs, HTML/Scrapy sources, or PDFs. Use when onboarding a data source, changing acquisition or extraction behavior, adding fixtures, or evolving fields produced by an adapter.
+description: Add or modify ingestion adapters in Auto Repair Search for APIs, HTML/Scrapy sources, or PDFs. Use when onboarding a data source, changing acquisition or extraction behavior, adding fixtures, or evolving fields produced by an adapter.
 ---
 
 # Add Source Adapter
