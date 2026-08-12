@@ -20,7 +20,7 @@ Build a small, complete, deeply understood data-ingestion and search system. Pre
 - Keep adapters separate from normalization, classification, and indexing.
 - Add fixtures and contract tests with every source adapter.
 - Use versioned OpenSearch indices behind an alias.
-- Update `docs/data-contract.md` and `docs/jd-coverage.md` as behavior lands.
+- Update `docs/data-contract.md` and `docs/capability-matrix.md` as behavior lands.
 - Add an ADR for decisions that change a cross-component contract.
 
 ## Verification target

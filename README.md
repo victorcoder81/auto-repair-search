@@ -1,12 +1,12 @@
 # Auto Repair Search
 
-An automotive document intelligence portfolio project: ingest permitted APIs, HTML, and PDFs; preserve raw evidence; normalize heterogeneous data; classify documents; index them in OpenSearch; and expose explainable search through FastAPI and React.
+An automotive document intelligence system: ingest permitted APIs, HTML, and PDFs; preserve raw evidence; normalize heterogeneous data; classify documents; index them in OpenSearch; and expose explainable search through FastAPI and React.
 
-This project is designed to build and demonstrate the skills requested in a Senior Python data-ingestion role without claiming production scale that was not tested.
+Auto Repair Search is a hands-on learning project for building reliable data-ingestion, document-processing, classification, and full-text search systems using automotive data.
 
 ## Status
 
-Planning and repository foundation. The first interview-ready vertical slice is defined in [the roadmap](docs/roadmap.md).
+Planning and repository foundation. The first complete learning milestone is defined in [the roadmap](docs/roadmap.md).
 
 ## Planned stack
 
@@ -36,16 +36,17 @@ NHTSA API + controlled HTML fixtures + public PDFs
 
 Daily Windows development will run Python and React natively while Docker runs only PostgreSQL and a memory-capped single-node OpenSearch instance. Airflow will be opt-in so a modest laptop is not carrying the entire stack continuously.
 
-## Start here
+## Project documentation
 
-1. Read [the architecture](docs/architecture.md).
-2. Follow [the phased roadmap](docs/roadmap.md).
-3. Use [the JD coverage matrix](docs/jd-coverage.md) to connect implementation work to interview evidence.
-4. Keep all sources compliant with [the source governance policy](docs/source-governance.md).
+- [Architecture](docs/architecture.md) describes component boundaries and the path from local development to distributed deployment.
+- [Roadmap](docs/roadmap.md) defines phased implementation milestones and acceptance criteria.
+- [Capability matrix](docs/capability-matrix.md) connects each technology to a practical exercise and verifiable outcome.
+- [Source governance](docs/source-governance.md) defines the rules for permitted, respectful data collection.
+- [System walkthrough](docs/system-walkthrough.md) provides a repeatable way to exercise and explain the complete system.
 
 ## Scope boundaries
 
-This repository will not circumvent CAPTCHAs, authentication, paywalls, or access controls. It will not claim petabyte-scale operation. Kubernetes, Spark/EMR, and managed AWS OpenSearch belong to the scaling design until they are actually deployed and tested.
+This repository will not circumvent CAPTCHAs, authentication, paywalls, or access controls. The working deployment targets learning-scale datasets; the architecture separately documents how it would evolve for distributed, high-volume workloads. Kubernetes, Spark/EMR, and managed AWS OpenSearch remain design targets until they are actually deployed and tested.
 
 ## License
 

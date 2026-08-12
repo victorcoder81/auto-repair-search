@@ -12,7 +12,7 @@ description: Add or modify ingestion adapters in Auto Repair Search for APIs, HT
 5. Add small licensed or synthetic fixtures for success, empty, malformed, duplicate, throttled, and retryable cases that apply.
 6. Map into the versioned Pydantic contract. Never guess missing source facts; keep model-derived fields distinct.
 7. Add adapter contract tests covering provenance, stable IDs, normalization, and failure isolation.
-8. Update `fixtures/README.md`, `docs/data-contract.md`, and `docs/jd-coverage.md` when their claims or contracts change.
+8. Update `fixtures/README.md`, `docs/data-contract.md`, and `docs/capability-matrix.md` when their claims or contracts change.
 9. Run the relevant unit, contract, lint, type, and end-to-end checks. Report any verification that could not run.
 
 Do not implement CAPTCHA bypass, authentication bypass, paywall avoidance, proxy evasion, or behavior prohibited by the source policy.

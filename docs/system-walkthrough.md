@@ -1,4 +1,6 @@
-# Seven-minute interview demo
+# System walkthrough
+
+Use this walkthrough after each major milestone to verify the system and practice explaining how its components work together.
 
 1. State the ingestion/search problem and show the architecture (30 seconds).
 2. Trigger a deterministic import containing an API response, HTML page, and scanned PDF.
@@ -8,6 +10,6 @@
 6. Filter by vehicle, document type, and year; point out facets and highlights.
 7. Explain one relevance decision using the mapping and query.
 8. Show classifier confidence and evaluation metrics.
-9. Close with the measured limits and the AWS/Kubernetes/Spark evolution.
+9. Compare the measured limits with the documented AWS/Kubernetes/Spark evolution.
 
-Keep a pre-seeded dataset available. Live ingestion illustrates behavior but must not be a dependency for the demo.
+Keep a pre-seeded dataset available. Live ingestion illustrates behavior but should not be required to complete the walkthrough.
