@@ -1,0 +1,32 @@
+{
+  "Count": 2,
+  "Message": "Synthetic records shaped like the public NHTSA recalls API",
+  "results": [
+    {
+      "Manufacturer": "Example Motor Company",
+      "NHTSACampaignNumber": "24V001000",
+      "ReportReceivedDate": "01/15/2024",
+      "Component": "SERVICE BRAKES, HYDRAULIC",
+      "Summary": "A brake hose may become damaged and leak brake fluid.",
+      "Consequence": "Reduced braking performance can increase crash risk.",
+      "Remedy": "Dealers will replace the brake hose free of charge.",
+      "Notes": "Owners may contact the manufacturer.",
+      "ModelYear": "2019",
+      "Make": "HONDA",
+      "Model": "CIVIC"
+    },
+    {
+      "Manufacturer": "Example Motor Company",
+      "NHTSACampaignNumber": "24V002000",
+      "ReportReceivedDate": "02/20/2024",
+      "Component": "ELECTRICAL SYSTEM",
+      "Summary": "A wiring connector may overheat under sustained load.",
+      "Consequence": "An overheated connector can increase fire risk.",
+      "Remedy": "Dealers will inspect and replace the connector.",
+      "Notes": "Owner notification letters are expected to be mailed.",
+      "ModelYear": "2020",
+      "Make": "TOYOTA",
+      "Model": "COROLLA"
+    }
+  ]
+}
