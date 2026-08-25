@@ -27,10 +27,10 @@ class OpenSearchRepository(SearchRepository):
         self._ensure_index()
 
     def _ensure_index(self) -> None:
-        if self.client.indices.exists(INDEX_NAME):
+        if self.client.indices.exists(index=INDEX_NAME):
             return
         self.client.indices.create(
-            INDEX_NAME,
+            index=INDEX_NAME,
             body={
                 "settings": {"index": {"number_of_shards": 1, "number_of_replicas": 0}},
                 "mappings": {
@@ -101,7 +101,11 @@ class OpenSearchRepository(SearchRepository):
         body = {
             "size": 50,
             "query": {"bool": {"must": [text_query], "filter": clauses}},
-            "highlight": {"fields": {"body": {}, "consequence": {}, "remedy": {}}},
+            "highlight": {
+                "pre_tags": [""],
+                "post_tags": [""],
+                "fields": {"body": {}, "consequence": {}, "remedy": {}},
+            },
             "aggs": {
                 "make": {"terms": {"field": "vehicle.make"}},
                 "year": {"terms": {"field": "vehicle.year"}},
