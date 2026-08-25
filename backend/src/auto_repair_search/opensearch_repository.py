@@ -39,9 +39,13 @@ class OpenSearchRepository(SearchRepository):
                         "body": {"type": "text"},
                         "consequence": {"type": "text"},
                         "remedy": {"type": "text"},
-                        "vehicle.make": {"type": "keyword"},
-                        "vehicle.model": {"type": "keyword"},
-                        "vehicle.year": {"type": "integer"},
+                        "vehicle": {
+                            "properties": {
+                                "make": {"type": "keyword"},
+                                "model": {"type": "keyword"},
+                                "year": {"type": "integer"},
+                            }
+                        },
                         "components": {"type": "keyword"},
                         "published_at": {"type": "date"},
                     }

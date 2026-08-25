@@ -39,3 +39,9 @@ export interface IngestionReport {
   failed: number;
   raw_artifact_uri: string;
 }
+
+export interface HealthResponse {
+  status: "ok";
+  search_backend: "memory" | "opensearch";
+  documents: number;
+}

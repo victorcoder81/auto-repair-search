@@ -15,8 +15,8 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import { getLatestIngestion, searchDocuments, seedData } from "./api";
-import type { Document, IngestionReport, SearchResponse } from "./types";
+import { getHealth, getLatestIngestion, searchDocuments, seedData } from "./api";
+import type { Document, HealthResponse, IngestionReport, SearchResponse } from "./types";
 
 const EMPTY: SearchResponse = { query: "", total: 0, took_ms: 0, hits: [], facets: {} };
 
@@ -26,6 +26,7 @@ export default function App() {
   const [data, setData] = useState<SearchResponse>(EMPTY);
   const [selected, setSelected] = useState<Document | null>(null);
   const [report, setReport] = useState<IngestionReport | null>(null);
+  const [health, setHealth] = useState<HealthResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refreshing, setRefreshing] = useState(false);
@@ -59,6 +60,7 @@ export default function App() {
 
   useEffect(() => {
     getLatestIngestion().then(setReport).catch(() => undefined);
+    getHealth().then(setHealth).catch(() => undefined);
   }, []);
 
   async function refreshData() {
@@ -79,7 +81,7 @@ export default function App() {
       <header className="topbar">
         <div className="brand"><div className="brand-mark"><Wrench size={18} /></div><span>Auto Repair Search</span></div>
         <nav aria-label="Primary"><button className="nav-item active"><FileSearch size={16} /> Search</button><button className="nav-item"><Activity size={16} /> Pipeline</button></nav>
-        <div className="system-state"><span className="status-dot" /> Local index <strong>{data.total || 6}</strong></div>
+        <div className="system-state"><span className="status-dot" /> {health?.search_backend === "opensearch" ? "OpenSearch" : "Memory"} <strong>{health?.documents ?? 0}</strong></div>
       </header>
 
       <main>

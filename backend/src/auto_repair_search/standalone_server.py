@@ -12,10 +12,21 @@ from auto_repair_search.ingestion import IngestionService
 from auto_repair_search.models import SearchFilters
 from auto_repair_search.raw_store import FileRawStore
 from auto_repair_search.sample_data import SAMPLE_NHTSA_PAYLOAD
-from auto_repair_search.search import MemorySearchRepository
+from auto_repair_search.search import MemorySearchRepository, SearchRepository
 
 FRONTEND_DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
-search_repository = MemorySearchRepository()
+
+
+def build_search_repository() -> tuple[str, SearchRepository]:
+    backend = os.getenv("SEARCH_BACKEND", "memory").lower()
+    if backend == "opensearch":
+        from auto_repair_search.opensearch_repository import OpenSearchRepository
+
+        return backend, OpenSearchRepository(os.getenv("OPENSEARCH_URL", "http://localhost:9200"))
+    return "memory", MemorySearchRepository()
+
+
+search_backend, search_repository = build_search_repository()
 ingestion_service = IngestionService(FileRawStore(Path("data/raw")), search_repository)
 
 
@@ -24,7 +35,11 @@ class RequestHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/health":
             self.send_json(
-                {"status": "ok", "search_backend": "memory", "documents": search_repository.count()}
+                {
+                    "status": "ok",
+                    "search_backend": search_backend,
+                    "documents": search_repository.count(),
+                }
             )
             return
         if parsed.path == "/api/search":
@@ -104,7 +119,7 @@ def main() -> None:
     seed()
     port = int(os.getenv("PORT", "8000"))
     server = ThreadingHTTPServer(("127.0.0.1", port), RequestHandler)
-    print(f"Auto Repair Search running at http://127.0.0.1:{port}")
+    print(f"Auto Repair Search running at http://127.0.0.1:{port} with {search_backend}")
     server.serve_forever()
 
 

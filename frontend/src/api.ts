@@ -1,4 +1,10 @@
-import type { IngestionReport, SearchResponse } from "./types";
+import type { HealthResponse, IngestionReport, SearchResponse } from "./types";
+
+export async function getHealth(): Promise<HealthResponse> {
+  const response = await fetch("/api/health");
+  if (!response.ok) throw new Error("Health endpoint is unavailable");
+  return response.json();
+}
 
 export async function searchDocuments(params: URLSearchParams): Promise<SearchResponse> {
   const response = await fetch(`/api/search?${params}`);

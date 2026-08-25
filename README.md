@@ -12,8 +12,15 @@ From the repository root:
 .\scripts\start.ps1
 ```
 
-Open <http://127.0.0.1:8000>. The lightweight path uses the in-memory search engine and
-six realistic sample records, so Docker and an internet connection are not required.
+Open <http://127.0.0.1:8000>. This command starts a memory-capped OpenSearch container,
+waits for it to become healthy, indexes six realistic sample records, and starts the app.
+The header displays `OpenSearch 6` when the real search backend is active.
+
+To work without Docker and conserve memory, use:
+
+```powershell
+.\scripts\start-memory.ps1
+```
 
 Run all available checks with:
 
@@ -59,20 +66,17 @@ The raw artifact and the search document are deliberately separate. Search conta
 clean fields users query; the raw file preserves the original evidence for debugging and
 reprocessing.
 
-## Optional FastAPI and OpenSearch path
-
-The default server is intentionally light. To exercise the production-style adapters:
+## OpenSearch controls
 
 ```powershell
-docker compose -f infra\docker-compose.yml up -d
-$env:SEARCH_BACKEND = "opensearch"
-cd backend
-.\.venv\Scripts\uvicorn.exe auto_repair_search.app:app --reload
+.\scripts\start.ps1
+# Press Ctrl+C to stop the web server, then free the OpenSearch memory:
+.\scripts\stop-opensearch.ps1
 ```
 
-OpenSearch is capped at a 512 MB Java heap. Stop it when finished with
-`docker compose -f infra\docker-compose.yml down`. Docker Desktop is not required for the
-default in-memory path.
+OpenSearch is capped at a 512 MB Java heap and stores its index in a Docker volume. Docker
+Desktop itself also consumes memory, so close it after practice on a modest machine. There
+is no usage charge for running this stack locally.
 
 ## Implemented capabilities
 

@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.pytest-tmp/
 .mypy_cache/
 .ruff_cache/
 node_modules/
@@ -16,6 +17,7 @@ test-results/
 .idea/
 .vscode/
 data/raw/
+**/data/raw/
 data/processed/
 opensearch-data/
 postgres-data/
