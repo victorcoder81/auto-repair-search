@@ -1,5 +1,9 @@
 # Auto Repair Search
 
+> **Transparency note:** This project is 99% vibe-coded. Almost all implementation was
+> generated collaboratively with AI coding agents under my direction, as part of a
+> hands-on learning project.
+
 A working automotive document-ingestion and search application. It preserves raw source
 payloads, normalizes NHTSA-shaped recall records with Pydantic, indexes them behind a
 search abstraction, and exposes a React interface with filters and source provenance.
